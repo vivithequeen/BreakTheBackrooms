@@ -7,7 +7,7 @@ public partial class Gun : Node3D
     [Export] public float BulletDamage;//damage per bullet
     [Export] public float BulletAmount;
 
-    virtual public void FireWeapon(){
+    virtual public void FireWeapon(Vector3 firePos, Vector3 bulletHit, Vector3 bulletHitNormal){
 
     }
 	// Called when the node enters the scene tree for the first time.

@@ -18,7 +18,7 @@ public partial class Main : Node3D
     public override void _Ready()
     {
         GD.Randomize();
-        GlobalScenes.Instance.mainScene = this;
+        Global.Instance.mainScene = this;
         //CreateLevel();
 
     }
@@ -84,7 +84,7 @@ public partial class Main : Node3D
     }
 
     public async void ShowMessage(string message, float time, float scale) {
-        var label = GlobalScenes.Instance.gameUi.bigText;
+        var label = Global.Instance.gameUi.bigText;
         label.Text = message;
         Hit(time, scale);
 

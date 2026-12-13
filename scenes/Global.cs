@@ -1,9 +1,9 @@
 using Godot;
 using System;
-public partial class GlobalScenes : Node
+public partial class Global : Node
 {
 
-    public static GlobalScenes Instance { get; private set; }
+    public static Global Instance { get; private set; }
     public Main mainScene;
     public CharacterBody3D player;
     public GameUi gameUi;

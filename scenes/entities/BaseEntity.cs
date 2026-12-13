@@ -33,7 +33,7 @@ public partial class BaseEntity : CharacterBody3D
     public override void _PhysicsProcess(double delta)
     {
         base._PhysicsProcess(delta);
-        MovementTarget = GlobalScenes.Instance.player.GlobalPosition;
+        MovementTarget = Global.Instance.player.GlobalPosition;
         if (_navigationAgent.IsNavigationFinished())
         {
             return;

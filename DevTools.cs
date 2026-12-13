@@ -18,17 +18,17 @@ public partial class DevTools : Node
         ImGui.Text($"FPS: {Engine.GetFramesPerSecond()}");
         if (ImGui.Button($"Start Level"))
         {
-            GlobalScenes.Instance.mainScene.CreateLevel();
+            Global.Instance.mainScene.CreateLevel();
         }
         if (ImGui.Button($"End Level"))
         {
-            GlobalScenes.Instance.mainScene.EndLevel();
+            Global.Instance.mainScene.EndLevel();
         }
         if(ImGui.Button("ScreenMessageTest")){
-            GlobalScenes.Instance.mainScene.ShowMessage("hello", 0.5f, 0.001f);
+            Global.Instance.mainScene.ShowMessage("hello", 0.5f, 0.001f);
         }
 
-        ImGui.Text($"LevelActive: {GlobalScenes.Instance.mainScene.levelActive} LevelTimer: {GlobalScenes.Instance.mainScene.levelTimer}");
+        ImGui.Text($"LevelActive: {Global.Instance.mainScene.levelActive} LevelTimer: {Global.Instance.mainScene.levelTimer}");
         ImGui.EndMainMenuBar();
 
     }

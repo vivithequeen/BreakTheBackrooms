@@ -46,6 +46,8 @@ public partial class Player : CharacterBody3D
     [Export] RayCast3D GunRaycast;
     [Export] Camera3D GunCamera;
     [Export] Node3D _GunView;
+
+    [Export] Node3D tip;
     private bool paused = false;
     // ok like wishspeed and stuff thats how it works yay!
     enum PlayerStates
@@ -67,7 +69,7 @@ public partial class Player : CharacterBody3D
         _smoothedBobPos = _headBasePos;
         Input.MouseMode = Input.MouseModeEnum.Captured;
 
-        GlobalScenes.Instance.player = this;
+        Global.Instance.player = this;
 
 
 
@@ -78,7 +80,8 @@ public partial class Player : CharacterBody3D
     {
 
         GunCamera.Fov = _camera.Fov;
-        _GunView.Transform = _camera.Transform;
+        _GunView.GlobalPosition = _camera.GlobalPosition;
+        _GunView.GlobalRotation = _camera.GlobalRotation;
         Vector3 velocity = Velocity;
 
         // Add the gravity.
@@ -154,19 +157,24 @@ public partial class Player : CharacterBody3D
             float impact = Mathf.Min(-preImpactY, DipImpactMax);
             _landingDipVelocity -= impact * impact * DipImpactScale;
         }
-        if(Input.IsActionJustPressed("fire")){
-            if(GunRaycast.IsColliding()){
-                if(GunRaycast.GetCollider() is BaseEntity){
+        if (Input.IsActionJustPressed("fire"))
+        {
+            if (GunRaycast.IsColliding())
+            {
+                if (GunRaycast.GetCollider() is BaseEntity)
+                {
                     BaseEntity ent = (BaseEntity)GunRaycast.GetCollider();
                     ent.Health -= EquipedWeapon.BulletDamage;
                     GD.Print($"{ent}'s health: {ent.Health}");
                 }
             }
-            EquipedWeapon.FireWeapon();
+            EquipedWeapon.FireWeapon(tip.GlobalPosition, GunRaycast.GetCollisionPoint(), GunRaycast.GetCollisionNormal());
         }
 
 
     }
+
+
 
     public void JumpDebounce()
     {

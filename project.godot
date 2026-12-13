@@ -19,7 +19,7 @@ config/icon="res://icon.svg"
 
 ImGuiRoot="*uid://dugmpnsxaagba"
 DevTools="*uid://b4bk05dln0btx"
-GlobalScenes="*uid://ctbr4iamoe50n"
+Global="*uid://ctbr4iamoe50n"
 
 [display]
 

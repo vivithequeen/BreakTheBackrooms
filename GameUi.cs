@@ -8,12 +8,12 @@ public partial class GameUi : CanvasLayer
     public override void _Ready(){
         timer = GetNode<Label>("timer");
         bigText = GetNode<Label>("CenterContainer/Label");
-        GlobalScenes.Instance.gameUi = this;
+        Global.Instance.gameUi = this;
 
     }
 	public override void _Process(double delta)
     {
-        timer.Visible = GlobalScenes.Instance.mainScene.levelActive;
-        timer.Text = $"{Math.Round(GlobalScenes.Instance.mainScene.levelTimer,1)}";
+        timer.Visible = Global.Instance.mainScene.levelActive;
+        timer.Text = $"{Math.Round(Global.Instance.mainScene.levelTimer,1)}";
 	}
 }

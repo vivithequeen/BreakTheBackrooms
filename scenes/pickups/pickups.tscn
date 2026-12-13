@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://fy8jaqmwukym"]
+
+[ext_resource type="Script" uid="uid://bvpfgxsy5rcxa" path="res://Pickups.cs" id="1_73fta"]
+
+[node name="Pickups" type="Node3D" unique_id=260691411]
+script = ExtResource("1_73fta")

@@ -57,6 +57,8 @@ navigation_mesh = SubResource("NavigationMesh_f44i8")
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="NavigationRegion3D" unique_id=711445378]
 use_collision = true
+collision_layer = 5
+collision_mask = 5
 
 [node name="Map" parent="NavigationRegion3D/CSGCombiner3D" unique_id=1153481783 instance=ExtResource("2_vcsgt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80, 0, -62)
@@ -92,11 +94,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3, 5)
 [node name="Light3" parent="NavigationRegion3D/CSGCombiner3D" unique_id=952068753 instance=ExtResource("3_c01mt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3, 2)
 
-[node name="CSGCombiner3D2" type="CSGCombiner3D" parent="." unique_id=2138718744]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, 0)
-
 [node name="BaseEntity" parent="." unique_id=875248452 instance=ExtResource("6_c01mt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.654999, 97, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.654999, 0, 0)
 
 [node name="Node" type="Node" parent="." unique_id=1787103111]
 script = ExtResource("8_q8u5g")

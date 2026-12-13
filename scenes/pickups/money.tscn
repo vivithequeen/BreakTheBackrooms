@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b716s8oh65lc0"]
+
+[ext_resource type="Script" uid="uid://bebny8lwonlqg" path="res://Money.cs" id="1_qnlhd"]
+[ext_resource type="Texture2D" uid="uid://dnu8stmda0bjp" path="res://assets/textures/money.png" id="2_keocy"]
+
+[node name="Money" type="Node3D" unique_id=159099316]
+script = ExtResource("1_qnlhd")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1253607268]
+billboard = 2
+texture_filter = 2
+texture = ExtResource("2_keocy")

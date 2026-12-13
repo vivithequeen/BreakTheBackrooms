@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://bap6jv6krly2i"]
+
+[ext_resource type="Script" uid="uid://nkowntsjj6nn" path="res://scenes/player/weapons/BulletLine.cs" id="1_6oc8r"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6oc8r"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jc2wb"]
+material = SubResource("StandardMaterial3D_6oc8r")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 6.14
+
+[sub_resource type="Animation" id="Animation_6oc8r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("line:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_6gx34"]
+resource_name = "run"
+length = 0.15
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("line:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(0, 1, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.13333334),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2jfhj"]
+_data = {
+&"RESET": SubResource("Animation_6oc8r"),
+&"run": SubResource("Animation_6gx34")
+}
+
+[node name="BulletLine" type="Node3D" unique_id=748696811]
+script = ExtResource("1_6oc8r")
+
+[node name="line" type="MeshInstance3D" parent="." unique_id=1925813157]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -3.125)
+mesh = SubResource("CylinderMesh_jc2wb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1299722040]
+libraries/ = SubResource("AnimationLibrary_2jfhj")
