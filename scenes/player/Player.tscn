@@ -27,12 +27,14 @@ shader_parameter/pattern = 1
 shader_parameter/inside = false
 shader_parameter/add_margins = false
 
-[node name="Player" type="CharacterBody3D" unique_id=350627924 node_paths=PackedStringArray("EquipedWeapon", "GunRaycast", "GunCamera", "_GunView", "tip")]
+[node name="Player" type="CharacterBody3D" unique_id=350627924 node_paths=PackedStringArray("EquipedWeapon", "GunRaycast", "InteractRaycast", "backupGunRaycast", "GunCamera", "_GunView", "tip")]
 collision_layer = 257
 collision_mask = 257
 script = ExtResource("1_wr5hl")
 EquipedWeapon = NodePath("Head/Camera3D/SubViewportContainer/SubViewport/GunView/revolver")
 GunRaycast = NodePath("Head/Camera3D/GunRaycast")
+InteractRaycast = NodePath("Head/Camera3D/InteractRaycast")
+backupGunRaycast = NodePath("Head/Camera3D/GunRaycast/Node3D")
 GunCamera = NodePath("Head/Camera3D/SubViewportContainer/SubViewport/GunView/Camera3D")
 _GunView = NodePath("Head/Camera3D/SubViewportContainer/SubViewport/GunView")
 tip = NodePath("Head/Camera3D/tip")
@@ -50,19 +52,26 @@ cull_mask = 1048559
 target_position = Vector3(0, 0, -50)
 collision_mask = 4
 
+[node name="Node3D" type="Node3D" parent="Head/Camera3D/GunRaycast" unique_id=1427070102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -44.855083)
+
+[node name="InteractRaycast" type="RayCast3D" parent="Head/Camera3D" unique_id=2008186774]
+target_position = Vector3(0, 0, -10)
+collide_with_areas = true
+
 [node name="tip" type="Node3D" parent="Head/Camera3D" unique_id=1101287601]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37479192, -0.18779099, -1.0770553)
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="Head/Camera3D" unique_id=1633714922]
 material = SubResource("ShaderMaterial_4kuee")
-offset_right = 1152.0
-offset_bottom = 648.0
+offset_right = 1920.0
+offset_bottom = 1080.0
 mouse_filter = 2
 
 [node name="SubViewport" type="SubViewport" parent="Head/Camera3D/SubViewportContainer" unique_id=727827371]
 transparent_bg = true
 handle_input_locally = false
-size = Vector2i(1152, 648)
+size = Vector2i(1920, 1080)
 render_target_update_mode = 4
 
 [node name="GunView" parent="Head/Camera3D/SubViewportContainer/SubViewport" unique_id=499316161 instance=ExtResource("2_4kuee")]

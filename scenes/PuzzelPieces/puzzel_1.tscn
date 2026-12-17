@@ -4,9 +4,6 @@
 [ext_resource type="Material" uid="uid://brpcyq4sdo4sc" path="res://scenes/objects/OffWhiteYellow.tres" id="1_a52nf"]
 [ext_resource type="PackedScene" uid="uid://d0psk4htwkyfc" path="res://scenes/decor/room_items.tscn" id="3_a52nf"]
 
-[sub_resource type="BoxOccluder3D" id="BoxOccluder3D_7xg5k"]
-size = Vector3(32, 4, 32)
-
 [node name="CSGCombiner3D" type="CSGCombiner3D" unique_id=1609336991]
 material_override = ExtResource("1_a52nf")
 use_collision = true
@@ -95,9 +92,5 @@ use_collision = true
 flip_faces = true
 size = Vector3(10, 4, 4)
 material = ExtResource("1_a52nf")
-
-[node name="OccluderInstance3D" type="OccluderInstance3D" parent="." unique_id=817890038]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-occluder = SubResource("BoxOccluder3D_7xg5k")
 
 [node name="room_items" parent="." unique_id=1433243712 instance=ExtResource("3_a52nf")]

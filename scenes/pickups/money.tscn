@@ -3,10 +3,74 @@
 [ext_resource type="Script" uid="uid://bebny8lwonlqg" path="res://Money.cs" id="1_qnlhd"]
 [ext_resource type="Texture2D" uid="uid://dnu8stmda0bjp" path="res://assets/textures/money.png" id="2_keocy"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_7xg5k"]
+size = Vector3(1.5, 0.75, 1.5)
+
+[sub_resource type="Animation" id="Animation_qnlhd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_keocy"]
+resource_name = "end"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(0, 0, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.96666664),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cmxnk"]
+_data = {
+&"RESET": SubResource("Animation_qnlhd"),
+&"end": SubResource("Animation_keocy")
+}
+
 [node name="Money" type="Node3D" unique_id=159099316]
 script = ExtResource("1_qnlhd")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1253607268]
+pixel_size = 0.02
 billboard = 2
 texture_filter = 2
 texture = ExtResource("2_keocy")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1286205008]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=341371475]
+shape = SubResource("BoxShape3D_7xg5k")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=968867021]
+libraries/ = SubResource("AnimationLibrary_cmxnk")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

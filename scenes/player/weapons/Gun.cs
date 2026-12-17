@@ -7,6 +7,9 @@ public partial class Gun : Node3D
     [Export] public float BulletDamage;//damage per bullet
     [Export] public float BulletAmount;
 
+    [Export] public AnimationPlayer shootAnim;
+
+
     virtual public void FireWeapon(Vector3 firePos, Vector3 bulletHit, Vector3 bulletHitNormal){
 
     }
@@ -15,8 +18,12 @@ public partial class Gun : Node3D
 	{
 	}
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
-	}
+    // Called every frame. 'delta' is the elapsed time since the previous frame.
+    public override void _Process(double delta)
+    {
+    }
+
+    virtual public void shootAnimation(){
+        shootAnim.Play("shoot");
+    }
 }

@@ -58,6 +58,7 @@ public partial class Main : Node3D
     }
     public async void CreateLevel()
     {
+        if (levelActive) return;
         float start_time = (float)Time.GetTicksMsec();
         map.CreateMap(5);
         await ToSignal(GetTree().CreateTimer(0.01), SceneTreeTimer.SignalName.Timeout);
@@ -69,12 +70,13 @@ public partial class Main : Node3D
 
         door.OpenDoor();
         levelActive = true;
-        levelTimer = 32;
+        levelTimer = 90;
 
     }
 
     public async void EndLevel()
     {
+        if (!levelActive) return;
         door.CloseDoor();
 
         await ToSignal(GetTree().CreateTimer(1), SceneTreeTimer.SignalName.Timeout);

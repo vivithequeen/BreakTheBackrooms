@@ -6,7 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://d2dyci4felsvl" path="res://scenes/decor/light.tscn" id="3_c01mt"]
 [ext_resource type="PackedScene" uid="uid://cljp2saukupms" path="res://scenes/objects/backrooms_door.tscn" id="4_nxtc6"]
 [ext_resource type="PackedScene" uid="uid://cj1tng35dd4op" path="res://scenes/entities/base_entity.tscn" id="6_c01mt"]
+[ext_resource type="PackedScene" uid="uid://b716s8oh65lc0" path="res://scenes/pickups/money.tscn" id="8_jlsqs"]
 [ext_resource type="Script" uid="uid://3ka3dhcl0igs" path="res://assets/shader/dither_palette_generator.gd" id="8_q8u5g"]
+[ext_resource type="PackedScene" uid="uid://baee4i78cm3e3" path="res://scenes/interactable/button.tscn" id="9_q8u5g"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_88rkb"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -36,6 +38,9 @@ albedo_color = Color(0.46666667, 0.46666667, 0.46666667, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ok1ht"]
 albedo_color = Color(0.46618086, 0.4661808, 0.4661808, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q8u5g"]
+albedo_color = Color(1, 0, 0, 1)
 
 [node name="Main" type="Node3D" unique_id=56905270 node_paths=PackedStringArray("map", "door", "navReg")]
 script = ExtResource("1_vcsgt")
@@ -99,3 +104,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.654999, 0, 0)
 
 [node name="Node" type="Node" parent="." unique_id=1787103111]
 script = ExtResource("8_q8u5g")
+
+[node name="Money" parent="." unique_id=159099316 instance=ExtResource("8_jlsqs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+
+[node name="start" parent="." unique_id=411269531 node_paths=PackedStringArray("methodOwner") instance=ExtResource("9_q8u5g")]
+transform = Transform3D(-1, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, -1, -3, 1, 4)
+methodName = "CreateLevel"
+methodOwner = NodePath("..")
+hoverText = "Initiate Backrooms"
+
+[node name="end" parent="." unique_id=1967240609 node_paths=PackedStringArray("methodOwner") instance=ExtResource("9_q8u5g")]
+transform = Transform3D(1, 0, 5.9604645e-08, 0, 1, 0, -5.9604645e-08, 0, 1, -3, 1, 0)
+methodName = "EndLevel"
+methodOwner = NodePath("..")
+hoverText = "Initiate Backrooms"
+
+[node name="CSGCylinder3D2" parent="end" index="1" unique_id=845114643]
+material = SubResource("StandardMaterial3D_q8u5g")
+
+[editable path="end"]

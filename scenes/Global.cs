@@ -8,6 +8,8 @@ public partial class Global : Node
     public CharacterBody3D player;
     public GameUi gameUi;
 
+
+    public int Money;
     public override void _Ready()
     {
         Instance = this;

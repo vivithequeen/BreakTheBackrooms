@@ -44,6 +44,11 @@ public partial class Player : CharacterBody3D
     private Gun EquipedWeapon;
 
     [Export] RayCast3D GunRaycast;
+
+    [Export] RayCast3D InteractRaycast;
+
+    [Export] Node3D backupGunRaycast;
+
     [Export] Camera3D GunCamera;
     [Export] Node3D _GunView;
 
@@ -157,8 +162,43 @@ public partial class Player : CharacterBody3D
             float impact = Mathf.Min(-preImpactY, DipImpactMax);
             _landingDipVelocity -= impact * impact * DipImpactScale;
         }
+
+        InteractLogic();
+        GunLogic();
+
+    }
+
+
+    public void InteractLogic(){
+        Node3D collider = (Node3D)InteractRaycast.GetCollider();
+        GD.Print(collider);
+        if (collider == null)
+        {
+            return;
+        }
+        if (collider.GetParent() is Interactable)
+        {
+            Interactable c = (Interactable)collider.GetParent();
+            if (Input.IsActionJustPressed("interact"))
+            {
+
+
+                c.Interact();
+            }
+
+            Global.Instance.gameUi.SetInteractLabel($"[E] {c.GetText()}");
+        }
+        else{
+            Global.Instance.gameUi.SetInteractLabel(""); // this is evil and terrible i hate this
+
+        }
+
+
+    }
+    public void GunLogic(){
         if (Input.IsActionJustPressed("fire"))
         {
+            Vector3 a;
             if (GunRaycast.IsColliding())
             {
                 if (GunRaycast.GetCollider() is BaseEntity)
@@ -167,13 +207,19 @@ public partial class Player : CharacterBody3D
                     ent.Health -= EquipedWeapon.BulletDamage;
                     GD.Print($"{ent}'s health: {ent.Health}");
                 }
+                a = GunRaycast.GetCollisionPoint();
             }
-            EquipedWeapon.FireWeapon(tip.GlobalPosition, GunRaycast.GetCollisionPoint(), GunRaycast.GetCollisionNormal());
+            else{
+                a = backupGunRaycast.GlobalPosition;
+            }
+
+
+
+
+            EquipedWeapon.FireWeapon(tip.GlobalPosition , a, GunRaycast.GetCollisionNormal());
+
         }
-
-
     }
-
 
 
     public void JumpDebounce()

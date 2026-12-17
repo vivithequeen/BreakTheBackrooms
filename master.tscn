@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dcapr3qvs15ne"]
+
+[ext_resource type="PackedScene" uid="uid://bjrsjptes5deh" path="res://scenes/Main.tscn" id="2_h2bm4"]
+
+[node name="Master" type="Control" unique_id=1276598761]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=39228325]
+layout_mode = 0
+offset_right = 960.0
+offset_bottom = 540.0
+scale = Vector2(2, 2)
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=978062437]
+handle_input_locally = false
+size = Vector2i(960, 540)
+render_target_update_mode = 4
+
+[node name="Main" parent="SubViewportContainer/SubViewport" unique_id=56905270 instance=ExtResource("2_h2bm4")]

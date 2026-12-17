@@ -24,9 +24,12 @@ public partial class DevTools : Node
         {
             Global.Instance.mainScene.EndLevel();
         }
-        if(ImGui.Button("ScreenMessageTest")){
+        if (ImGui.Button("ScreenMessageTest"))
+        {
             Global.Instance.mainScene.ShowMessage("hello", 0.5f, 0.001f);
         }
+
+        ImGui.Text($"Current Money: {Global.Instance.Money}");
 
         ImGui.Text($"LevelActive: {Global.Instance.mainScene.levelActive} LevelTimer: {Global.Instance.mainScene.levelTimer}");
         ImGui.EndMainMenuBar();

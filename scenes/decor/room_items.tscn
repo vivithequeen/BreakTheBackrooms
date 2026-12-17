@@ -16,6 +16,9 @@ uv1_scale = Vector3(0.25, 0.25, 0.25)
 uv1_triplanar = true
 texture_filter = 2
 
+[sub_resource type="BoxOccluder3D" id="BoxOccluder3D_eosbp"]
+size = Vector3(32, 4, 32)
+
 [node name="room_items" type="Node3D" unique_id=1433243712]
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=295980866]
@@ -36,3 +39,7 @@ material = SubResource("StandardMaterial3D_d5aw5")
 [node name="room_lights" parent="CSGBox3D2" unique_id=201972584 instance=ExtResource("1_m2aym")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.875, 0)
 operation = 2
+
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="." unique_id=2028252137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+occluder = SubResource("BoxOccluder3D_eosbp")

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://baee4i78cm3e3"]
+
+[ext_resource type="Script" uid="uid://csr3lll3cb7wj" path="res://Button.cs" id="1_2t85q"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7xg5k"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m8tft"]
+albedo_color = Color(0, 0.7647059, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7xg5k"]
+size = Vector3(1, 1, 0.5)
+
+[node name="Button" type="Node3D" unique_id=411269531]
+script = ExtResource("1_2t85q")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=238131743]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -3.8930455e-08, 0.015625)
+height = 0.40625
+material = SubResource("StandardMaterial3D_7xg5k")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="." unique_id=845114643]
+transform = Transform3D(0.92387956, 1.6727624e-08, 0.3826834, 0.3826834, -4.038406e-08, -0.92387956, -8.579145e-16, 1, -4.371139e-08, 0, -3.8930455e-08, 0.140625)
+radius = 0.375
+height = 0.40625
+material = SubResource("StandardMaterial3D_m8tft")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=60167683]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=143257786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.25)
+shape = SubResource("BoxShape3D_7xg5k")
