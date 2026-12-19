@@ -6,6 +6,7 @@ public partial class Gun : Node3D
 
     [Export] public float BulletDamage;//damage per bullet
     [Export] public float BulletAmount;
+    [Export] public float debounceTime;
 
     [Export] public AnimationPlayer shootAnim;
 

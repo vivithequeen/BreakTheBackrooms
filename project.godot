@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="BR34K 7H3 B@CKR0oM$"
-run/main_scene="uid://bjrsjptes5deh"
+run/main_scene="uid://dcapr3qvs15ne"
 config/features=PackedStringArray("4.8", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 

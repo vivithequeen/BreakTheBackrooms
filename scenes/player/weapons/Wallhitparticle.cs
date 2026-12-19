@@ -10,4 +10,8 @@ public partial class Wallhitparticle : GpuParticles3D
 
         LookAt(normal + initialPos);
 	}
+
+	public void _on_timer_timeout(){
+        QueueFree();
+	}
 }

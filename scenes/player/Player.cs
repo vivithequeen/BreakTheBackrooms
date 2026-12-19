@@ -84,6 +84,13 @@ public partial class Player : CharacterBody3D
     public override void _PhysicsProcess(double delta)
     {
 
+
+        if (gunTimer > 0)
+        {
+            gunTimer -= (float)delta;
+        }
+        GD.Print(gunTimer);
+
         GunCamera.Fov = _camera.Fov;
         _GunView.GlobalPosition = _camera.GlobalPosition;
         _GunView.GlobalRotation = _camera.GlobalRotation;
@@ -169,7 +176,8 @@ public partial class Player : CharacterBody3D
     }
 
 
-    public void InteractLogic(){
+    public void InteractLogic()
+    {
         Node3D collider = (Node3D)InteractRaycast.GetCollider();
         GD.Print(collider);
         if (collider == null)
@@ -188,17 +196,22 @@ public partial class Player : CharacterBody3D
 
             Global.Instance.gameUi.SetInteractLabel($"[E] {c.GetText()}");
         }
-        else{
+        else
+        {
             Global.Instance.gameUi.SetInteractLabel(""); // this is evil and terrible i hate this
 
         }
 
 
     }
+
+    float gunTimer;
+
     public void GunLogic(){
-        if (Input.IsActionJustPressed("fire"))
+        if (Input.IsActionJustPressed("fire") && gunTimer <= 0)
         {
             Vector3 a;
+            gunTimer = EquipedWeapon.debounceTime;
             if (GunRaycast.IsColliding())
             {
                 if (GunRaycast.GetCollider() is BaseEntity)
@@ -207,6 +220,8 @@ public partial class Player : CharacterBody3D
                     ent.Health -= EquipedWeapon.BulletDamage;
                     GD.Print($"{ent}'s health: {ent.Health}");
                 }
+
+
                 a = GunRaycast.GetCollisionPoint();
             }
             else{
