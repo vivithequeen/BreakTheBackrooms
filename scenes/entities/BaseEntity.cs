@@ -2,10 +2,10 @@ using Godot;
 
 public partial class BaseEntity : CharacterBody3D
 {
-    private NavigationAgent3D _navigationAgent;
+    public NavigationAgent3D _navigationAgent;
 
-    private float _movementSpeed = 6.0f;
-    private Vector3 _movementTargetPosition = new Vector3(-3.0f, 0.0f, 2.0f);
+    public float _movementSpeed = 6.0f;
+    public Vector3 _movementTargetPosition = new Vector3(-3.0f, 0.0f, 2.0f);
 
     public float Health = 100;
 
@@ -46,7 +46,7 @@ public partial class BaseEntity : CharacterBody3D
         MoveAndSlide();
     }
 
-    private async void ActorSetup()
+    public async void ActorSetup()
     {
         // Wait for the first physics frame so the NavigationServer can sync.
         await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);

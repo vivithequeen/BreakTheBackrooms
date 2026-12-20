@@ -26,3 +26,10 @@ layers = 2
 light_color = Color(0.91764706, 0.9019608, 0.75686276, 1)
 area_range = 10.0
 area_size = Vector2(1.2539628, 0.28555584)
+
+[node name="AreaLight3D2" type="AreaLight3D" parent="." unique_id=261985059]
+transform = Transform3D(1, 0, 0, 0, 1.3113416e-07, -1, 0, 1, 1.3113416e-07, 0, -1.25, 0)
+layers = 2
+light_color = Color(0.91764706, 0.9019608, 0.75686276, 1)
+area_range = 3.0
+area_size = Vector2(1.2539628, 0.28555584)

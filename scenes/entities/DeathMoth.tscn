@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://bwjnjv4bny3wk"]
+
+[ext_resource type="Script" uid="uid://cgg58kjr03w46" path="res://scenes/entities/DeathMoth.cs" id="1_jont8"]
+[ext_resource type="Texture2D" uid="uid://b2k5nexed84og" path="res://assets/textures/entities/moth-Sheet.png" id="3_a6h7f"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jont8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ewpl8"]
+atlas = ExtResource("3_a6h7f")
+region = Rect2(0, 0, 204, 168)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d0go1"]
+atlas = ExtResource("3_a6h7f")
+region = Rect2(204, 0, 204, 168)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0a52l"]
+atlas = ExtResource("3_a6h7f")
+region = Rect2(408, 0, 204, 168)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ii6d8"]
+atlas = ExtResource("3_a6h7f")
+region = Rect2(612, 0, 204, 168)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0b5kd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ewpl8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d0go1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0a52l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ii6d8")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="DeathMoth" type="CharacterBody3D" unique_id=1979166383]
+script = ExtResource("1_jont8")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1132284217]
+debug_enabled = true
+debug_use_custom = true
+debug_path_custom_color = Color(1, 0, 1, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=795969975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_jont8")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=560878864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4849126, 0)
+pixel_size = 0.02
+billboard = 2
+texture_filter = 2
+sprite_frames = SubResource("SpriteFrames_0b5kd")
+animation = &"walk"
+frame_progress = 0.82000905
