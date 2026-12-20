@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b1v4c0ncjubv6"]
+
+[ext_resource type="Texture2D" uid="uid://dyot8rrc0iw5q" path="res://assets/textures/carpet2.jpg" id="1_urovo"]
+
+[resource]
+albedo_texture = ExtResource("1_urovo")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+texture_filter = 2

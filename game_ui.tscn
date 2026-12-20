@@ -20,6 +20,7 @@ font_size = 24
 script = ExtResource("1_ue6oa")
 
 [node name="timer" type="Label" parent="." unique_id=330833678]
+visible = false
 offset_left = 16.0
 offset_top = 24.0
 offset_right = 125.0
@@ -28,7 +29,8 @@ text = "90:00"
 label_settings = SubResource("LabelSettings_7xg5k")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=2044216896]
-offset_right = 1920.0
+visible = false
+offset_right = 960.0
 offset_bottom = 480.0
 
 [node name="Label" type="Label" parent="CenterContainer" unique_id=1187800599]
@@ -36,6 +38,7 @@ layout_mode = 2
 label_settings = SubResource("LabelSettings_f44i8")
 
 [node name="interact" type="CenterContainer" parent="." unique_id=1158979374]
+visible = false
 offset_top = 272.0
 offset_right = 1920.0
 offset_bottom = 880.0
@@ -46,10 +49,11 @@ text = "meomwoemwomeow"
 label_settings = SubResource("LabelSettings_mj8uy")
 
 [node name="CenterContainer2" type="CenterContainer" parent="." unique_id=1374698009]
-offset_right = 960.0
-offset_bottom = 540.0
+offset_right = 480.0
+offset_bottom = 270.0
 scale = Vector2(2, 2)
 
 [node name="TextureRect" type="TextureRect" parent="CenterContainer2" unique_id=678170706]
+texture_filter = 3
 layout_mode = 2
 texture = ExtResource("3_mj8uy")

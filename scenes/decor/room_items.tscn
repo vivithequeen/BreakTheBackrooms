@@ -1,14 +1,8 @@
 [gd_scene format=3 uid="uid://d0psk4htwkyfc"]
 
+[ext_resource type="Material" uid="uid://b1v4c0ncjubv6" path="res://assets/materials/carpetmaterial.tres" id="1_eosbp"]
 [ext_resource type="PackedScene" uid="uid://dcopuyuvchfb4" path="res://scenes/decor/room_lights.tscn" id="1_m2aym"]
-[ext_resource type="Texture2D" uid="uid://ck8aimco0ywi5" path="res://assets/textures/carpet.jpg" id="2_d5aw5"]
 [ext_resource type="Texture2D" uid="uid://dnngtg3uujjbv" path="res://assets/textures/ceiling.png" id="2_eosbp"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m2aym"]
-albedo_texture = ExtResource("2_d5aw5")
-uv1_scale = Vector3(0.25, 0.25, 0.25)
-uv1_triplanar = true
-texture_filter = 2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d5aw5"]
 albedo_texture = ExtResource("2_eosbp")
@@ -27,7 +21,7 @@ use_collision = true
 collision_layer = 256
 collision_mask = 256
 size = Vector3(32, 0.25, 32)
-material = SubResource("StandardMaterial3D_m2aym")
+material = ExtResource("1_eosbp")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1466969198]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.125, 0)

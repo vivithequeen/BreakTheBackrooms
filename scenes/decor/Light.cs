@@ -16,6 +16,6 @@ public partial class Light : CsgBox3D
 
         var mat = (StandardMaterial3D)GetNode<MeshInstance3D>("MeshInstance3D").MaterialOverride;
         GD.Print(mat);
-        mat.Emission = new Color(1, 0, 0);
+        mat.Emission = new Color("#eae6c1");
     }
 }
