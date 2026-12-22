@@ -2,34 +2,39 @@
 
 [ext_resource type="Script" uid="uid://dg3x0ply4d1hg" path="res://scenes/decor/Light.cs" id="1_6x5vt"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2lln0"]
+albedo_color = Color(0.91764706, 0.9019608, 0.75686276, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eosbp"]
 albedo_color = Color(0.91764706, 0.9019608, 0.75686276, 1)
 emission_enabled = true
 emission = Color(0.91764706, 0.9019608, 0.75686276, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_7xg5k"]
-size = Vector3(1.25, 0.5, 1.25)
+size = Vector3(1.25, 0.625, 1.25)
 
 [node name="CSGBox3D" type="CSGBox3D" unique_id=1597845855]
 layers = 0
 size = Vector3(1.25, 0.5, 1.25)
+material = SubResource("StandardMaterial3D_2lln0")
 script = ExtResource("1_6x5vt")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=222417482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1875, 0)
 layers = 2
 material_override = SubResource("StandardMaterial3D_eosbp")
 mesh = SubResource("BoxMesh_7xg5k")
 
 [node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=1406930269]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.375, 0)
-layers = 2
+layers = 18
 light_color = Color(0.91764706, 0.9019608, 0.75686276, 1)
 area_range = 10.0
 area_size = Vector2(1.2539628, 0.28555584)
 
 [node name="AreaLight3D2" type="AreaLight3D" parent="." unique_id=261985059]
 transform = Transform3D(1, 0, 0, 0, 1.3113416e-07, -1, 0, 1, 1.3113416e-07, 0, -1.25, 0)
-layers = 2
+layers = 18
 light_color = Color(0.91764706, 0.9019608, 0.75686276, 1)
 area_range = 3.0
 area_size = Vector2(1.2539628, 0.28555584)

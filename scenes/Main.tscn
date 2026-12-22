@@ -6,10 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://b6bhtbhqoc8tl" path="res://scenes/Map.tscn" id="2_vcsgt"]
 [ext_resource type="PackedScene" uid="uid://d2dyci4felsvl" path="res://scenes/decor/light.tscn" id="3_c01mt"]
 [ext_resource type="PackedScene" uid="uid://cljp2saukupms" path="res://scenes/objects/backrooms_door.tscn" id="4_nxtc6"]
-[ext_resource type="PackedScene" uid="uid://cj1tng35dd4op" path="res://scenes/entities/base_entity.tscn" id="6_c01mt"]
 [ext_resource type="PackedScene" uid="uid://b716s8oh65lc0" path="res://scenes/pickups/money.tscn" id="8_jlsqs"]
 [ext_resource type="PackedScene" uid="uid://baee4i78cm3e3" path="res://scenes/interactable/button.tscn" id="9_q8u5g"]
 [ext_resource type="PackedScene" uid="uid://bwjnjv4bny3wk" path="res://scenes/entities/DeathMoth.tscn" id="10_lhr70"]
+[ext_resource type="PackedScene" uid="uid://cytcr21uv6nwv" path="res://scenes/entities/navigation_check.tscn" id="10_wp0k4"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_f44i8"]
 vertices = PackedVector3Array(-4.25, 0, 3.5, -0.5, 0, 3.5, -0.5, 0, 0.75, -4.5, 0, 0.5, -4.5, 0, -2.25, -10.25, 0, -2.25, -4.5, 0, 6.25, -10.25, 0, 6.25, -8.25, 3.75, -1.25, -8.25, 3.75, -0.75, -7.75, 3.75, -0.75, -7.75, 3.75, -1.25, -6.25, 3.75, 1.75, -6.25, 3.75, 2.25, -5.75, 3.75, 2.25, -5.75, 3.75, 1.75, -8.25, 3.75, 4.75, -8.25, 3.75, 5.25, -7.75, 3.75, 5.25, -7.75, 3.75, 4.75)
@@ -50,7 +50,7 @@ navigation_mesh = SubResource("NavigationMesh_f44i8")
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="NavigationRegion3D" unique_id=711445378]
 use_collision = true
 collision_layer = 5
-collision_mask = 5
+collision_mask = 133
 
 [node name="Map" parent="NavigationRegion3D/CSGCombiner3D" unique_id=1153481783 instance=ExtResource("2_vcsgt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80, 0, -62)
@@ -86,9 +86,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3, 5)
 [node name="Light3" parent="NavigationRegion3D/CSGCombiner3D" unique_id=952068753 instance=ExtResource("3_c01mt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3, 2)
 
-[node name="BaseEntity" parent="." unique_id=875248452 instance=ExtResource("6_c01mt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.654999, 0, 0)
-
 [node name="Money" parent="." unique_id=159099316 instance=ExtResource("8_jlsqs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
 
@@ -109,5 +106,7 @@ material = SubResource("StandardMaterial3D_q8u5g")
 
 [node name="DeathMoth" parent="." unique_id=1979166383 instance=ExtResource("10_lhr70")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 0)
+
+[node name="NavigationCheck" parent="." unique_id=140995912 instance=ExtResource("10_wp0k4")]
 
 [editable path="end"]

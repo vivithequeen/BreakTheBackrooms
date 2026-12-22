@@ -8,11 +8,12 @@ public partial class Map : Node3D
     public bool CreateMap(int size)
     {
 
-        string[] pieces = DirAccess.GetFilesAt("res://scenes//PuzzelPieces");
-        StandardMaterial3D offhite = GD.Load<StandardMaterial3D>("res://scenes/objects/OffWhiteYellow.tres");
-
+        string[] pieces = { "puzzel_1.tscn" };
+        StandardMaterial3D offwhite = GD.Load<StandardMaterial3D>("res://scenes/objects/OffWhiteYellow.tres");
+        GD.Print(pieces);
         for (int i = 0; i < size; i++)
         {
+
             for (int j = 0; j < size; j++)
             {
                 GD.Print(j, i, size / 2);
@@ -20,8 +21,8 @@ public partial class Map : Node3D
                     continue;
                 }
                 string piece = pieces[(int)GD.RandRange(0, pieces.Length - 1)];
-                GD.Print(piece);
-                var p = GD.Load<PackedScene>($"res://scenes//PuzzelPieces//{piece}");
+
+                var p = GD.Load<PackedScene>($"res://scenes//map//{piece}");
 
                 var a = p.Instantiate<PuzzelPiece>();
                 AddChild(a);

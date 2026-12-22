@@ -31,7 +31,7 @@ public partial class BulletLine : Node3D
 
         LookAt(endPos);
 
-        GD.Print("im alive!");
+
 
 
 

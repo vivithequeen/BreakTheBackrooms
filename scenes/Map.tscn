@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://b6bhtbhqoc8tl"]
+[gd_scene format=3 uid="uid://sh7s4e3378yj"]
 
-[ext_resource type="Script" uid="uid://bmevdjr6hw8j4" path="res://scenes/Map.cs" id="1_5hauk"]
+[ext_resource type="Script" uid="uid://h38qqa58qw6o" path="res://scenes/map/Map.cs" id="1_5hauk"]
 
 [node name="Map" type="CSGCombiner3D" unique_id=1153481783]
 script = ExtResource("1_5hauk")

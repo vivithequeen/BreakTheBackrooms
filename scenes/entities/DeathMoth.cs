@@ -3,6 +3,8 @@ using System;
 
 public partial class DeathMoth : BaseEntity
 {
+
+
     public override void _Ready()
     {
         base._Ready();

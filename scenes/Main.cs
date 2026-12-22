@@ -61,11 +61,12 @@ public partial class Main : Node3D
         if (levelActive) return;
         float start_time = (float)Time.GetTicksMsec();
         map.CreateMap(5);
+        GD.Print("Whats happaning");
         await ToSignal(GetTree().CreateTimer(0.01), SceneTreeTimer.SignalName.Timeout);
         navReg.BakeNavigationMesh();
 
         float end_time = (float)Time.GetTicksMsec();
-
+        GD.Print("help");
         GD.Print($"Building Map Elapse Time: {(end_time - start_time) / 1000}");
 
         door.OpenDoor();

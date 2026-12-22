@@ -61,3 +61,19 @@ texture_filter = 2
 sprite_frames = SubResource("SpriteFrames_0b5kd")
 animation = &"walk"
 frame_progress = 0.82000905
+
+[node name="headhit" type="Area3D" parent="." unique_id=569794083]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="headhit" unique_id=1242343439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_jont8")
+
+[node name="wings" type="Area3D" parent="." unique_id=170812991]
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="wings" unique_id=853261877]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2, 0)
+shape = SubResource("CapsuleShape3D_jont8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wings" unique_id=116876440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2, 0)
+shape = SubResource("CapsuleShape3D_jont8")

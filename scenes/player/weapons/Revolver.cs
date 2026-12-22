@@ -16,7 +16,7 @@ public partial class Revolver : Gun
 
         foreach (AnimatedSprite3D n in MuzzelFlashParticles)
         {
-            GD.Print(n);
+
             n.Play("flash");
         }
 

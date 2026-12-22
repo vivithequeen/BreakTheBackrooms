@@ -89,7 +89,6 @@ public partial class Player : CharacterBody3D
         {
             gunTimer -= (float)delta;
         }
-        GD.Print(gunTimer);
 
         GunCamera.Fov = _camera.Fov;
         _GunView.GlobalPosition = _camera.GlobalPosition;
@@ -179,7 +178,7 @@ public partial class Player : CharacterBody3D
     public void InteractLogic()
     {
         Node3D collider = (Node3D)InteractRaycast.GetCollider();
-        GD.Print(collider);
+
         if (collider == null)
         {
             return;

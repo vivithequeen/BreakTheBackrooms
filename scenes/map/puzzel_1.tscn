@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ckw5su3g07tkl"]
 
-[ext_resource type="Script" uid="uid://ft6ys42mtjik" path="res://scenes/PuzzelPiece.cs" id="1_2h55v"]
+[ext_resource type="Script" uid="uid://dfhflhrg52nyi" path="res://scenes/map/PuzzelPiece.cs" id="1_2h55v"]
 [ext_resource type="Material" uid="uid://brpcyq4sdo4sc" path="res://scenes/objects/OffWhiteYellow.tres" id="1_a52nf"]
 [ext_resource type="PackedScene" uid="uid://d0psk4htwkyfc" path="res://scenes/decor/room_items.tscn" id="3_a52nf"]
 

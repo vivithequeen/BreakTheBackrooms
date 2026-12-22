@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c46h7bx7urrn1"]
 
 [ext_resource type="Material" uid="uid://brpcyq4sdo4sc" path="res://scenes/objects/OffWhiteYellow.tres" id="1_ch5qb"]
-[ext_resource type="Script" uid="uid://ft6ys42mtjik" path="res://scenes/PuzzelPiece.cs" id="1_q2shf"]
+[ext_resource type="Script" uid="uid://dfhflhrg52nyi" path="res://scenes/map/PuzzelPiece.cs" id="1_q2shf"]
 [ext_resource type="PackedScene" uid="uid://d0psk4htwkyfc" path="res://scenes/decor/room_items.tscn" id="4_n8rle"]
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" unique_id=1609336991]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b716s8oh65lc0"]
 
-[ext_resource type="Script" uid="uid://bebny8lwonlqg" path="res://Money.cs" id="1_qnlhd"]
+[ext_resource type="Script" uid="uid://nqoo87jivkd3" path="res://scenes/pickups/Money.cs" id="1_qnlhd"]
 [ext_resource type="Texture2D" uid="uid://dnu8stmda0bjp" path="res://assets/textures/money.png" id="2_keocy"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7xg5k"]

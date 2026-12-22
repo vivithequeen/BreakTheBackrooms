@@ -2,6 +2,14 @@ using Godot;
 
 public partial class BaseEntity : CharacterBody3D
 {
+
+
+
+    public enum EntityState
+    {
+        Wander,
+
+    }
     public NavigationAgent3D _navigationAgent;
 
     public float _movementSpeed = 6.0f;
