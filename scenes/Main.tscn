@@ -40,7 +40,7 @@ navReg = NodePath("NavigationRegion3D")
 environment = ExtResource("2_q8u5g")
 
 [node name="Player" parent="." unique_id=350627924 instance=ExtResource("1_rarhs")]
-transform = Transform3D(5.9604645e-08, 0, -1.0000001, 0, 1, 0, 1.0000001, 0, 5.9604645e-08, -8, 0.75, 2)
+transform = Transform3D(5.9604645e-08, 0, -1.0000001, 0, 1, 0, 1.0000001, 0, 5.9604645e-08, -8, 0.5, 2)
 
 [node name="backrooms_door" parent="." unique_id=647967936 instance=ExtResource("4_nxtc6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.25, 2)
@@ -111,6 +111,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 0)
 [node name="NavigationCheck" parent="." unique_id=140995912 instance=ExtResource("10_wp0k4")]
 
 [node name="random_decor1" parent="." unique_id=1752995557 instance=ExtResource("11_wp0k4")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.75, -0.375, 1.25)
+transform = Transform3D(0.5, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, 0.5, 5.75, -0.375, 1.25)
 
 [editable path="end"]

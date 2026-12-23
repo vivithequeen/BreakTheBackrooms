@@ -11,22 +11,24 @@ config_version=5
 [application]
 
 config/name="BR34K 7H3 B@CKR0oM$"
-run/main_scene="uid://dcapr3qvs15ne"
+run/main_scene="uid://cn8c36fr4jbr6"
 config/features=PackedStringArray("4.8", "C#", "Forward Plus")
+boot_splash/stretch_mode=0
+boot_splash/image="uid://x1pvr25yqxkf"
 config/icon="res://icon.svg"
 
 [autoload]
 
 ImGuiRoot="*res://addons/imgui-godot/data/ImGuiRoot.tscn"
 DevTools="*uid://b4bk05dln0btx"
-Global="*uid://ctbr4iamoe50n"
+Global="uid://ctbr4iamoe50n"
 
 [display]
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/stretch/aspect="keep_height"
 
 [dotnet]
 

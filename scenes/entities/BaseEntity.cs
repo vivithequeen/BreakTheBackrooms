@@ -8,6 +8,8 @@ public partial class BaseEntity : CharacterBody3D
     public enum EntityState
     {
         Wander,
+        Attack,
+        Target,
     }
 
     public EntityState CurrentState = EntityState.Wander;
@@ -43,6 +45,10 @@ public partial class BaseEntity : CharacterBody3D
 
     public override void _PhysicsProcess(double delta)
     {
+        if (Input.IsActionJustPressed("interact"))
+        {
+            InitiateAttackState();
+        }
         base._PhysicsProcess(delta);
 
 
@@ -54,10 +60,22 @@ public partial class BaseEntity : CharacterBody3D
             return;
         }
 
+
+
+    }
+
+    protected void MoveTowardsTarget()
+    {
+
         Vector3 currentAgentPosition = GlobalTransform.Origin;
         Vector3 nextPathPosition = _navigationAgent.GetNextPathPosition();
 
+        LookAt(nextPathPosition);
+
+
         Velocity = currentAgentPosition.DirectionTo(nextPathPosition) * _movementSpeed;
+
+
         MoveAndSlide();
     }
 
@@ -70,37 +88,55 @@ public partial class BaseEntity : CharacterBody3D
         MovementTarget = _movementTargetPosition;
     }
 
-    public void StateMachine(){
-        if(CurrentState == EntityState.Wander){
-            if(GlobalPosition.DistanceSquaredTo(WanderTarget) <= 10){
-                WanderTarget = Vector3.Zero;
-            }
-            if (WanderTarget == Vector3.Zero) {
-                int tries = 0;
-                while (tries < 1)
-                {// dangerous
-                    tries += 1; // important dont forgot sob
-                    RandomNumberGenerator rng = new RandomNumberGenerator();
+    public void StateMachine()
+    {
+        if (CurrentState == EntityState.Wander)
+        {
+            WanderState();
+        }
+        else if(CurrentState == EntityState.Attack){
+            AttackState();
+        }
 
-                    float maxRadius = 20f;
-                    float theta = rng.RandfRange(0, Mathf.Tau);
-                    float dist = maxRadius * Mathf.Sqrt(rng.Randf());
+    }
+    virtual public void WanderState() {
 
-                    Vector3 pos = GlobalPosition + new Vector3(
-                        dist * Mathf.Cos(theta),
-                        0,
-                        dist * Mathf.Sin(theta)
-                    );
+        if (GlobalPosition.DistanceSquaredTo(WanderTarget) <= 10) {
+            WanderTarget = Vector3.Zero;
+        }
+        if (WanderTarget == Vector3.Zero) {
+            int tries = 0;
+            while (tries < 5)
+            {// dangerous
+                tries += 1; // important dont forgot sob
+                RandomNumberGenerator rng = new RandomNumberGenerator();
 
-                    GD.Print($"pos: {pos}, theta: {theta}, r: {dist}");
-                    WanderTarget = Global.Instance.navCheck.Navcheck(pos);
-                    if (WanderTarget != Vector3.Zero) {
-                        break;
-                    }
+                float maxRadius = 20f;
+                float theta = rng.RandfRange(0, Mathf.Tau);
+                float dist = maxRadius * Mathf.Sqrt(rng.Randf());
 
+                Vector3 pos = GlobalPosition + new Vector3(
+                    dist * Mathf.Cos(theta),
+                    0,
+                    dist * Mathf.Sin(theta)
+                );
+                GD.Print($"pos: {pos}, theta: {theta}, r: {dist}");
+                WanderTarget = Global.Instance.navCheck.Navcheck(pos);
+                if (WanderTarget != Vector3.Zero) {
+                    break;
                 }
             }
-            MovementTarget = WanderTarget;
         }
+        MovementTarget = WanderTarget;
+        MoveTowardsTarget();
     }
+
+    virtual public void AttackState()
+    {
+
+    }
+    virtual public void InitiateAttackState(){
+
+    }
+
 }

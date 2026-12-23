@@ -1,20 +1,8 @@
 [gd_scene format=3 uid="uid://dxrsw82c3mv4k"]
 
 [ext_resource type="Script" uid="uid://b360e834d0wph" path="res://GameUi.cs" id="1_ue6oa"]
-[ext_resource type="FontFile" uid="uid://d2mkj7lvqydlf" path="res://assets/fonts/Gravewire-Regular.ttf" id="2_oaw30"]
+[ext_resource type="Theme" uid="uid://byi6eqbux3uw6" path="res://assets/themes/main_theme.tres" id="2_mj8uy"]
 [ext_resource type="Texture2D" uid="uid://b3gw2hcod6w7g" path="res://assets/textures/crosshair.png" id="3_mj8uy"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_7xg5k"]
-font = ExtResource("2_oaw30")
-font_size = 30
-
-[sub_resource type="LabelSettings" id="LabelSettings_f44i8"]
-font = ExtResource("2_oaw30")
-font_size = 80
-
-[sub_resource type="LabelSettings" id="LabelSettings_mj8uy"]
-font = ExtResource("2_oaw30")
-font_size = 13
 
 [node name="GameUI" type="CanvasLayer" unique_id=447649981]
 script = ExtResource("1_ue6oa")
@@ -24,8 +12,9 @@ offset_left = 16.0
 offset_top = 24.0
 offset_right = 125.0
 offset_bottom = 81.0
+theme = ExtResource("2_mj8uy")
+theme_override_font_sizes/font_size = 60
 text = "90:00"
-label_settings = SubResource("LabelSettings_7xg5k")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=2044216896]
 offset_right = 960.0
@@ -33,7 +22,7 @@ offset_bottom = 480.0
 
 [node name="Label" type="Label" parent="CenterContainer" unique_id=1187800599]
 layout_mode = 2
-label_settings = SubResource("LabelSettings_f44i8")
+theme = ExtResource("2_mj8uy")
 
 [node name="interact" type="CenterContainer" parent="." unique_id=1158979374]
 offset_top = 136.0
@@ -42,8 +31,8 @@ offset_bottom = 440.0
 
 [node name="Label" type="Label" parent="interact" unique_id=1396417678]
 layout_mode = 2
+theme = ExtResource("2_mj8uy")
 text = "meomwoemwomeow"
-label_settings = SubResource("LabelSettings_mj8uy")
 
 [node name="CenterContainer2" type="CenterContainer" parent="." unique_id=1374698009]
 offset_right = 480.0
