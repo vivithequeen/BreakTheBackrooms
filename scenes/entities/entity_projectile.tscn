@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cb2u52uh4dkvc"]
+
+[ext_resource type="Texture2D" uid="uid://xyohngbajhul" path="res://assets/textures/entities/entityparticle.png" id="1_b0jjc"]
+[ext_resource type="Script" uid="uid://em26hba5q7no" path="res://scenes/entities/EntityProjectile.cs" id="1_nj1h7"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_mj8uy"]
+radius = 0.125
+
+[node name="entity_projectile" type="Area3D" unique_id=1813081335]
+script = ExtResource("1_nj1h7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1374638069]
+shape = SubResource("SphereShape3D_mj8uy")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=2129391305]
+pixel_size = 0.02
+billboard = 2
+texture_filter = 2
+texture = ExtResource("1_b0jjc")
