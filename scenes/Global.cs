@@ -7,6 +7,7 @@ public partial class Global : Node
     public Main mainScene;
     public CharacterBody3D player;
     public GameUi gameUi;
+    public NavigationCheck navCheck;
 
 
     public int Money;

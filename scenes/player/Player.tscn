@@ -5,7 +5,7 @@
 [ext_resource type="Shader" uid="uid://c62os36lyd50b" path="res://assets/shader/2dOutline.gdshader" id="2_524rm"]
 [ext_resource type="PackedScene" uid="uid://dxrsw82c3mv4k" path="res://game_ui.tscn" id="2_gfjak"]
 [ext_resource type="Texture2D" uid="uid://da6ts6cgn0f18" path="res://assets/shader/bayer8tile4.png" id="3_c3xxp"]
-[ext_resource type="Texture2D" uid="uid://hb4pdjijdxe" path="res://assets/textures/pallete2.png" id="4_npwbq"]
+[ext_resource type="Texture2D" uid="uid://8g23tnwowsip" path="res://assets/textures/palletes/pallete2.png" id="4_npwbq"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7xg5k"]
 

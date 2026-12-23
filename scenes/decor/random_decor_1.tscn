@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://bq5vp0gfrhqww"]
+
+[ext_resource type="Texture2D" uid="uid://cd17wi1h5wylx" path="res://assets/textures/decor/mamdani.png" id="1_gwp3k"]
+[ext_resource type="Texture2D" uid="uid://b0suu2ne2qpdu" path="res://assets/textures/decor/mamdanisize.png" id="2_l883n"]
+
+[node name="random_decor_1" type="Node3D" unique_id=1752995557]
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1908796631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4029131, 0)
+pixel_size = 0.02
+shaded = true
+double_sided = false
+texture_filter = 2
+texture = ExtResource("1_gwp3k")
+
+[node name="Sprite3D2" type="Sprite3D" parent="." unique_id=1092063876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.403, -0.02)
+pixel_size = 0.02
+shaded = true
+texture_filter = 2
+texture = ExtResource("2_l883n")
+
+[node name="Sprite3D3" type="Sprite3D" parent="." unique_id=2133227952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.403, -0.04)
+pixel_size = 0.02
+shaded = true
+texture_filter = 2
+texture = ExtResource("2_l883n")
+
+[node name="Sprite3D4" type="Sprite3D" parent="." unique_id=7484952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.403, -0.06)
+pixel_size = 0.02
+shaded = true
+texture_filter = 2
+texture = ExtResource("2_l883n")
+
+[node name="Sprite3D5" type="Sprite3D" parent="." unique_id=686900307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.403, -0.08)
+pixel_size = 0.02
+shaded = true
+texture_filter = 2
+texture = ExtResource("2_l883n")
+
+[node name="Sprite3D6" type="Sprite3D" parent="." unique_id=751157013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.403, -0.01)
+pixel_size = 0.02
+shaded = true
+texture_filter = 2
+texture = ExtResource("2_l883n")
+
+[node name="Sprite3D7" type="Sprite3D" parent="." unique_id=804957492]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.403, -0.03)
+pixel_size = 0.02
+shaded = true
+texture_filter = 2
+texture = ExtResource("2_l883n")
+
+[node name="Sprite3D8" type="Sprite3D" parent="." unique_id=1149054634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.403, -0.049999997)
+pixel_size = 0.02
+shaded = true
+texture_filter = 2
+texture = ExtResource("2_l883n")
+
+[node name="Sprite3D9" type="Sprite3D" parent="." unique_id=1101076428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.403, -0.07)
+pixel_size = 0.02
+shaded = true
+texture_filter = 2
+texture = ExtResource("2_l883n")
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="." unique_id=11347774]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.125, 0, -0.001)
+polygon = PackedVector2Array(0, 0, 0, 1.75, 0.5, 0.25, 0.5, 0)
+depth = 0.25
+
+[node name="CSGPolygon3D2" type="CSGPolygon3D" parent="." unique_id=1648373324]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.07877183, 0, -0.001)
+polygon = PackedVector2Array(0, 0, 0, 2.75, 0.07, 2.75, 0.07, 0)
+depth = 0.15

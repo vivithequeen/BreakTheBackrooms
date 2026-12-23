@@ -8,14 +8,17 @@ public partial class BaseEntity : CharacterBody3D
     public enum EntityState
     {
         Wander,
-
     }
+
+    public EntityState CurrentState = EntityState.Wander;
     public NavigationAgent3D _navigationAgent;
 
     public float _movementSpeed = 6.0f;
     public Vector3 _movementTargetPosition = new Vector3(-3.0f, 0.0f, 2.0f);
 
     public float Health = 100;
+
+    public Vector3 WanderTarget = Vector3.Zero;
 
     public Vector3 MovementTarget
     {
@@ -41,7 +44,11 @@ public partial class BaseEntity : CharacterBody3D
     public override void _PhysicsProcess(double delta)
     {
         base._PhysicsProcess(delta);
-        MovementTarget = Global.Instance.player.GlobalPosition;
+
+
+        StateMachine();
+
+
         if (_navigationAgent.IsNavigationFinished())
         {
             return;
@@ -61,5 +68,39 @@ public partial class BaseEntity : CharacterBody3D
 
         // Now that the navigation map is no longer empty, set the movement target.
         MovementTarget = _movementTargetPosition;
+    }
+
+    public void StateMachine(){
+        if(CurrentState == EntityState.Wander){
+            if(GlobalPosition.DistanceSquaredTo(WanderTarget) <= 10){
+                WanderTarget = Vector3.Zero;
+            }
+            if (WanderTarget == Vector3.Zero) {
+                int tries = 0;
+                while (tries < 1)
+                {// dangerous
+                    tries += 1; // important dont forgot sob
+                    RandomNumberGenerator rng = new RandomNumberGenerator();
+
+                    float maxRadius = 20f;
+                    float theta = rng.RandfRange(0, Mathf.Tau);
+                    float dist = maxRadius * Mathf.Sqrt(rng.Randf());
+
+                    Vector3 pos = GlobalPosition + new Vector3(
+                        dist * Mathf.Cos(theta),
+                        0,
+                        dist * Mathf.Sin(theta)
+                    );
+
+                    GD.Print($"pos: {pos}, theta: {theta}, r: {dist}");
+                    WanderTarget = Global.Instance.navCheck.Navcheck(pos);
+                    if (WanderTarget != Vector3.Zero) {
+                        break;
+                    }
+
+                }
+            }
+            MovementTarget = WanderTarget;
+        }
     }
 }

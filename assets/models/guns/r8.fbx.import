@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://jlg5yfphtre2"
-path="res://.godot/imported/r8.fbx-d1fa0499235667a98927606d4623db57.scn"
+path="res://.godot/imported/r8.fbx-b6b63168248f1fa8f1079a000977515c.scn"
 
 [deps]
 
-source_file="res://assets/models/r8.fbx"
-dest_files=["res://.godot/imported/r8.fbx-d1fa0499235667a98927606d4623db57.scn"]
+source_file="res://assets/models/guns/r8.fbx"
+dest_files=["res://.godot/imported/r8.fbx-b6b63168248f1fa8f1079a000977515c.scn"]
 
 [params]
 
@@ -17,6 +17,7 @@ nodes/root_type=""
 nodes/root_name=""
 nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
 array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
 nodes/root_scale=1.0

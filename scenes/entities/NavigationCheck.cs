@@ -5,7 +5,7 @@ public partial class NavigationCheck : RayCast3D
 {
     public override void _Ready()
     {
-
+        Global.Instance.navCheck = this;
     }
 
     public Vector3 Navcheck(Vector3 pos){

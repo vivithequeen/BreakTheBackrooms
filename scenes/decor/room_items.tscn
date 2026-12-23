@@ -2,7 +2,7 @@
 
 [ext_resource type="Material" uid="uid://b1v4c0ncjubv6" path="res://assets/materials/carpetmaterial.tres" id="1_eosbp"]
 [ext_resource type="PackedScene" uid="uid://dcopuyuvchfb4" path="res://scenes/decor/room_lights.tscn" id="1_m2aym"]
-[ext_resource type="Texture2D" uid="uid://dnngtg3uujjbv" path="res://assets/textures/ceiling.png" id="2_eosbp"]
+[ext_resource type="Texture2D" uid="uid://d3555jnf3jcuu" path="res://assets/textures/maptextures/ceiling.png" id="2_eosbp"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d5aw5"]
 albedo_texture = ExtResource("2_eosbp")

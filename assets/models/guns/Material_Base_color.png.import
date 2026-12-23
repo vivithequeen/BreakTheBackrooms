@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://byhsc5xj8uhq8"
-path.s3tc="res://.godot/imported/wall.jpg-8e8b3ad92a15e41a3c6423a65a989ffb.s3tc.ctex"
+uid="uid://cmgly1gqm7l1"
+path.s3tc="res://.godot/imported/Material_Base_color.png-0c917d7e143e8bef1172060e8bd34f1f.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/textures/wall.jpg"
-dest_files=["res://.godot/imported/wall.jpg-8e8b3ad92a15e41a3c6423a65a989ffb.s3tc.ctex"]
+source_file="res://assets/models/guns/Material_Base_color.png"
+dest_files=["res://.godot/imported/Material_Base_color.png-0c917d7e143e8bef1172060e8bd34f1f.s3tc.ctex"]
 
 [params]
 

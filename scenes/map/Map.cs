@@ -8,7 +8,13 @@ public partial class Map : Node3D
     public bool CreateMap(int size)
     {
 
-        string[] pieces = { "puzzel_1.tscn" };
+        string[] pieces = {
+            "puzzel_1.tscn" ,
+            "puzzel_2.tscn",
+            "puzzel_3.tscn" ,
+            "puzzel_4.tscn" ,
+            "puzzel_5.tscn" ,
+        };
         StandardMaterial3D offwhite = GD.Load<StandardMaterial3D>("res://scenes/objects/OffWhiteYellow.tres");
         GD.Print(pieces);
         for (int i = 0; i < size; i++)
