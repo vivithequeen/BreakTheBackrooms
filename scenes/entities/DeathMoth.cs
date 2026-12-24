@@ -121,7 +121,7 @@ public partial class DeathMoth : BaseEntity
     public void SpawnProjectile()
     {
         var scene = GD.Load<PackedScene>("res://scenes/entities/entity_projectile.tscn");
-        var projectile = scene.Instantiate<EntityProjectile>();
+        var projectile = scene.Instantiate<Projectile>();
         Global.Instance.mainScene.AddChild(projectile);
 
         Vector3 origin = GlobalPosition + new Vector3(0, 1, 0);

@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://jlg5yfphtre2"
-path="res://.godot/imported/r8.fbx-b6b63168248f1fa8f1079a000977515c.scn"
+uid="uid://f1dwqt1xfkji"
+path="res://.godot/imported/smg.fbx-b5783294701b306cb8616e5e04b20704.scn"
 
 [deps]
 
-source_file="res://assets/models/guns/r8.fbx"
-dest_files=["res://.godot/imported/r8.fbx-b6b63168248f1fa8f1079a000977515c.scn"]
+source_file="res://assets/models/guns/smg.fbx"
+dest_files=["res://.godot/imported/smg.fbx-b5783294701b306cb8616e5e04b20704.scn"]
 
 [params]
 

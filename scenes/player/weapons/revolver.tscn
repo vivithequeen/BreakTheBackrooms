@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c0buiah1wn1oc"]
 
-[ext_resource type="PackedScene" uid="uid://jlg5yfphtre2" path="res://assets/models/r8.fbx" id="1_ogbyn"]
+[ext_resource type="PackedScene" uid="uid://c2vmnkxxqfbk6" path="res://assets/models/guns/revolver.fbx" id="1_ogbyn"]
 [ext_resource type="Script" uid="uid://cbnmof3w0qwu3" path="res://scenes/player/weapons/Revolver.cs" id="1_y10lt"]
-[ext_resource type="Texture2D" uid="uid://cmgly1gqm7l1" path="res://assets/models/Material_Base_color.png" id="2_y10lt"]
+[ext_resource type="Texture2D" uid="uid://by0nve1lr40qo" path="res://assets/models/guns/revolver_texture.png" id="2_y10lt"]
 [ext_resource type="Texture2D" uid="uid://ctqtg11tt2iwu" path="res://assets/textures/muzzelflash.png" id="4_pj7ch"]
 
 [sub_resource type="Animation" id="Animation_pj7ch"]

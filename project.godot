@@ -170,6 +170,7 @@ interact={
 
 [layer_names]
 
+3d_render/layer_5="gunlayer"
 3d_physics/layer_8="Navigationchecker"
 
 [physics]

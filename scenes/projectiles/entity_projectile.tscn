@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cb2u52uh4dkvc"]
 
 [ext_resource type="Texture2D" uid="uid://xyohngbajhul" path="res://assets/textures/entities/entityparticle.png" id="1_b0jjc"]
-[ext_resource type="Script" uid="uid://em26hba5q7no" path="res://scenes/entities/EntityProjectile.cs" id="1_nj1h7"]
+[ext_resource type="Script" uid="uid://csbsd2gnm18k4" path="res://scenes/projectiles/EntityProjectile.cs" id="1_nj1h7"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_mj8uy"]
 radius = 0.125

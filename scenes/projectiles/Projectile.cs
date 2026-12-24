@@ -1,7 +1,6 @@
-using Godot;
 using System;
-
-public partial class EntityProjectile : Area3D
+using Godot;
+public partial class Projectile: Area3D
 {
     Vector3 velocity;
     float speed = 0.1f;
