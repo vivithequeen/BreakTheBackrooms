@@ -57,7 +57,7 @@ environment = SubResource("Environment_wp0k4")
 collision_layer = 257
 collision_mask = 257
 script = ExtResource("1_wr5hl")
-EquipedWeapon = NodePath("Head/Camera3D/SubViewportContainer/SubViewport/GunView/revolver")
+EquipedWeapon = NodePath("Head/Camera3D/SubViewportContainer/SubViewport/GunView/smg")
 GunRaycast = NodePath("Head/Camera3D/GunRaycast")
 InteractRaycast = NodePath("Head/Camera3D/InteractRaycast")
 backupGunRaycast = NodePath("Head/Camera3D/GunRaycast/Node3D")
@@ -106,3 +106,5 @@ render_target_update_mode = 4
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="GameUI" parent="." unique_id=447649981 instance=ExtResource("2_gfjak")]
+
+[editable path="Head/Camera3D/SubViewportContainer/SubViewport/GunView"]

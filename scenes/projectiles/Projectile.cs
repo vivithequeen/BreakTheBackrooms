@@ -2,8 +2,10 @@ using System;
 using Godot;
 public partial class Projectile: Area3D
 {
+    Variant TargetClass;
+
     Vector3 velocity;
-    float speed = 0.1f;
+    public float speed = 0;
 
     public void Initialize(Vector3 initpos, Vector3 direction){
         GlobalPosition = initpos;

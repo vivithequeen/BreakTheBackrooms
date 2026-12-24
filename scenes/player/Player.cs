@@ -40,8 +40,7 @@ public partial class Player : CharacterBody3D
 
     private bool _detachGliding = false;            // true from a fast bhop launch until you next touch ground: air friction stays off so the momentum carries
 
-    [Export]//temporary
-    private Gun EquipedWeapon;
+    [Export] private Gun EquipedWeapon; //temporary
 
     [Export] RayCast3D GunRaycast;
 
@@ -207,7 +206,10 @@ public partial class Player : CharacterBody3D
     float gunTimer;
 
     public void GunLogic(){
-        if (Input.IsActionJustPressed("fire") && gunTimer <= 0)
+        bool wantsToFire = EquipedWeapon.automatic
+            ? Input.IsActionPressed("fire")
+            : Input.IsActionJustPressed("fire");
+        if (wantsToFire && gunTimer <= 0)
         {
             Vector3 a;
             gunTimer = EquipedWeapon.debounceTime;

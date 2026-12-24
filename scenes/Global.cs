@@ -9,10 +9,12 @@ public partial class Global : Node
     public GameUi gameUi;
     public NavigationCheck navCheck;
 
+    public RandomNumberGenerator rng;
 
     public int Money;
     public override void _Ready()
     {
         Instance = this;
+        rng = new RandomNumberGenerator();
     }
 }

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://baee4i78cm3e3"]
 
-[ext_resource type="Script" uid="uid://csr3lll3cb7wj" path="res://Button.cs" id="1_2t85q"]
+[ext_resource type="Script" uid="uid://xx6jy0loentk" path="res://scenes/interactable/Button.cs" id="1_2t85q"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7xg5k"]
 albedo_color = Color(0, 0, 0, 1)
