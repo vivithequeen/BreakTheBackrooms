@@ -40,7 +40,8 @@ public partial class Player : CharacterBody3D
 
     private bool _detachGliding = false;            // true from a fast bhop launch until you next touch ground: air friction stays off so the momentum carries
 
-    [Export] private Gun EquipedWeapon; //temporary
+    private Gun EquipedWeapon; //temporary
+
 
     [Export] RayCast3D GunRaycast;
 
@@ -49,7 +50,7 @@ public partial class Player : CharacterBody3D
     [Export] Node3D backupGunRaycast;
 
     [Export] Camera3D GunCamera;
-    [Export] Node3D _GunView;
+    [Export] GunView _GunView;
 
     [Export] Node3D tip;
     private bool paused = false;
@@ -74,7 +75,7 @@ public partial class Player : CharacterBody3D
         Input.MouseMode = Input.MouseModeEnum.Captured;
 
         Global.Instance.player = this;
-
+        EquipedWeapon = _GunView.GetCurrentGun();
 
 
 
@@ -205,7 +206,8 @@ public partial class Player : CharacterBody3D
 
     float gunTimer;
 
-    public void GunLogic(){
+    public void GunLogic()
+    {
         bool wantsToFire = EquipedWeapon.automatic
             ? Input.IsActionPressed("fire")
             : Input.IsActionJustPressed("fire");
@@ -225,16 +227,32 @@ public partial class Player : CharacterBody3D
 
                 a = GunRaycast.GetCollisionPoint();
             }
-            else{
+            else
+            {
                 a = backupGunRaycast.GlobalPosition;
             }
-
-
-
-
-            EquipedWeapon.FireWeapon(tip.GlobalPosition , a, GunRaycast.GetCollisionNormal());
+            EquipedWeapon.FireWeapon(tip.GlobalPosition, a, GunRaycast.GetCollisionNormal());
 
         }
+
+        if (Input.IsActionJustPressed("1"))
+        {
+            SwapWeapon(0);
+        }
+        if (Input.IsActionJustPressed("2"))
+        {
+            SwapWeapon(1);
+        }
+        if (Input.IsActionJustPressed("3"))
+        {
+            SwapWeapon(2);
+        }
+    }
+
+    public void SwapWeapon(int newIndex){
+        _GunView.equipedGunIndex = newIndex;
+        _GunView.SwapWeapons();
+        EquipedWeapon = _GunView.GetCurrentGun();
     }
 
 

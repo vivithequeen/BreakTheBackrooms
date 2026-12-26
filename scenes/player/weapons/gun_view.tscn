@@ -1,18 +1,80 @@
 [gd_scene format=3 uid="uid://ii1sphvlo4pa"]
 
 [ext_resource type="PackedScene" uid="uid://c0buiah1wn1oc" path="res://scenes/player/weapons/revolver.tscn" id="1_7nnig"]
+[ext_resource type="Script" uid="uid://dy67g835aurr3" path="res://scenes/player/weapons/GunView.cs" id="1_n8to7"]
 [ext_resource type="PackedScene" uid="uid://ijmfjrumpgm8" path="res://scenes/player/weapons/shotgun.tscn" id="2_fbddq"]
 [ext_resource type="PackedScene" uid="uid://crqbsd6mdjf8c" path="res://scenes/player/weapons/smg.tscn" id="3_pioot"]
 
-[node name="GunView" type="Node3D" unique_id=499316161]
+[sub_resource type="Animation" id="Animation_pbn72"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("mother:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
 
-[node name="revolver" parent="." unique_id=1818318258 instance=ExtResource("1_7nnig")]
+[sub_resource type="Animation" id="Animation_2g4kn"]
+resource_name = "swapweapons"
+length = 0.4
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"SwapWeaponsVisible"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("mother:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.56357956, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ah6vl"]
+_data = {
+&"RESET": SubResource("Animation_pbn72"),
+&"swapweapons": SubResource("Animation_2g4kn")
+}
+
+[node name="GunView" type="Node3D" unique_id=499316161 node_paths=PackedStringArray("_equipedGuns", "anim")]
+script = ExtResource("1_n8to7")
+_equipedGuns = [NodePath("mother/revolver"), NodePath("mother/shotgun"), NodePath("mother/smg")]
+anim = NodePath("AnimationPlayer")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1697007402]
+libraries/ = SubResource("AnimationLibrary_ah6vl")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=554367873]
+cull_mask = 16
+
+[node name="mother" type="Node3D" parent="." unique_id=286162504]
+
+[node name="revolver" parent="mother" unique_id=1818318258 instance=ExtResource("1_7nnig")]
 transform = Transform3D(-8.742278e-09, 0, -0.2, 0, 0.2, 0, 0.2, 0, -8.742278e-09, 0.375, -0.4463499, -0.625)
-visible = false
 BulletDamage = 10.0
 BulletAmount = 1.0
 
-[node name="shotgun" parent="." unique_id=1849465468 instance=ExtResource("2_fbddq")]
+[node name="shotgun" parent="mother" unique_id=1849465468 instance=ExtResource("2_fbddq")]
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0.375, -0.23800004, -0.6103114)
 visible = false
 BulletDamage = 1.0
@@ -20,8 +82,6 @@ BulletAmount = 10.0
 debounceTime = 1.0
 spread = 6.8
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=554367873]
-cull_mask = 16
-
-[node name="smg" parent="." unique_id=1418037570 instance=ExtResource("3_pioot")]
+[node name="smg" parent="mother" unique_id=1418037570 instance=ExtResource("3_pioot")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.3687526, -0.49076805, -0.7793229)
+visible = false

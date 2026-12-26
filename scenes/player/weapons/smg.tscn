@@ -143,37 +143,102 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_eht2j")
 
-[node name="smg" type="Node3D" unique_id=1418037570]
+[sub_resource type="Animation" id="Animation_hpskj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.248, 0.224, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_wwc8i"]
+resource_name = "shoot"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.248, 0.224, 0), Vector3(0.306, 0.224, 0), Vector3(0.248, 0.224, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -0.10059319), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_eoxwh"]
+_data = {
+&"RESET": SubResource("Animation_hpskj"),
+&"shoot": SubResource("Animation_wwc8i")
+}
+
+[node name="smg" type="Node3D" unique_id=1418037570 node_paths=PackedStringArray("shootAnim")]
 script = ExtResource("1_hpskj")
 BulletDamage = 1.0
 BulletAmount = 1.0
 debounceTime = 0.1
 spread = 4.0
 automatic = true
+shootAnim = NodePath("AnimationPlayer")
 
 [node name="Node3D" type="Node3D" parent="." unique_id=1145803487]
-transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0.248, 0.224, 0)
 
 [node name="Cube" type="MeshInstance3D" parent="Node3D" unique_id=624390021]
-transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 0, 0)
+transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, -1.2389991, -1.1215959, 0)
 layers = 16
 material_override = SubResource("StandardMaterial3D_g33ob")
 mesh = SubResource("ArrayMesh_phrtd")
 
 [node name="Cube_001" type="MeshInstance3D" parent="Node3D" unique_id=126858985]
-transform = Transform3D(100, 1.3246065e-16, 2.4217523e-15, -2.3850684e-15, 23.49817, 97.19998, -4.4031584e-16, -97.19998, 23.49817, -0.063180506, 1.6718844, 0.15772188)
+transform = Transform3D(100, 1.3246065e-16, 2.4217523e-15, -2.3850686e-15, 23.49817, 97.19998, -4.4031584e-16, -97.19998, 23.49817, -1.3021796, 0.5502887, 0.15772188)
 layers = 16
 material_override = SubResource("StandardMaterial3D_g33ob")
 mesh = SubResource("ArrayMesh_h3gvk")
 
 [node name="Cube_002" type="MeshInstance3D" parent="Node3D" unique_id=1883999918]
-transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 0, 0)
+transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, -1.2389991, -1.1215959, 0)
 layers = 16
 material_override = SubResource("StandardMaterial3D_g33ob")
 mesh = SubResource("ArrayMesh_u5fxu")
 
 [node name="Cube_003" type="MeshInstance3D" parent="Node3D" unique_id=756808515]
-transform = Transform3D(83.49336, -3.973529e-06, -55.03509, 55.03509, 4.4583603e-06, 83.49336, -1.1175873e-06, -99.99999, 5.960465e-06, 0.94586444, 1.0137494, 1.3620618e-07)
+transform = Transform3D(83.49336, -3.973529e-06, -55.03509, 55.03509, 4.4583603e-06, 83.49336, -1.1175873e-06, -99.99999, 5.960465e-06, -0.2931347, -0.1078465, 1.3620618e-07)
 layers = 16
 material_override = SubResource("StandardMaterial3D_g33ob")
 mesh = SubResource("ArrayMesh_bxhjm")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1389085910]
+libraries/ = SubResource("AnimationLibrary_eoxwh")

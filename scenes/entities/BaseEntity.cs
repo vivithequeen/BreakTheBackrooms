@@ -135,6 +135,7 @@ public partial class BaseEntity : CharacterBody3D
     {
 
     }
+
     virtual public void InitiateAttackState(){
 
     }
