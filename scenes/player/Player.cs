@@ -43,6 +43,14 @@ public partial class Player : CharacterBody3D
     private Gun EquipedWeapon; //temporary
 
 
+    private const float SwayAmount = 0.06f;
+    private const float SwayTiltDegrees = 15f;
+    private const float SwaySmoothing = 10f;
+    private float _sway = 0f;
+    private Node3D _gunHolder;
+    private Vector3 _gunBasePos;
+    private Vector3 _gunBaseRot;
+
     [Export] RayCast3D GunRaycast;
 
     [Export] RayCast3D InteractRaycast;
@@ -77,13 +85,16 @@ public partial class Player : CharacterBody3D
         Global.Instance.player = this;
         EquipedWeapon = _GunView.GetCurrentGun();
 
-
+        _gunHolder = _GunView.GetNode<Node3D>("mother");
+        _gunBasePos = _gunHolder.Position;
+        _gunBaseRot = _gunHolder.Rotation;
 
 
     }
     public override void _PhysicsProcess(double delta)
     {
-
+        _GunView.GlobalPosition = _camera.GlobalPosition;
+        _GunView.GlobalRotation = _camera.GlobalRotation;
 
         if (gunTimer > 0)
         {
@@ -91,8 +102,7 @@ public partial class Player : CharacterBody3D
         }
 
         GunCamera.Fov = _camera.Fov;
-        _GunView.GlobalPosition = _camera.GlobalPosition;
-        _GunView.GlobalRotation = _camera.GlobalRotation;
+
         Vector3 velocity = Velocity;
 
         // Add the gravity.
@@ -162,6 +172,7 @@ public partial class Player : CharacterBody3D
         Velocity = velocity;
 
         MoveAndSlide();
+        UpdateGunView(delta);
 
         if (!wasOnFloor && IsOnFloor() && -preImpactY > DipImpactThreshold)
         {
@@ -173,8 +184,14 @@ public partial class Player : CharacterBody3D
         GunLogic();
 
     }
+    private void UpdateGunView(double delta)
+    {
+        float side = Mathf.Clamp(Velocity.Dot(Transform.Basis.X) / Speed, -1f, 1f);
+        _sway = Mathf.Lerp(_sway, side, 1f - Mathf.Exp(-SwaySmoothing * (float)delta));
 
-
+        _gunHolder.Position = _gunBasePos + new Vector3(-_sway * SwayAmount, 0f, 0f);
+        _gunHolder.Rotation = _gunBaseRot + new Vector3(0f, 0f, _sway * Mathf.DegToRad(SwayTiltDegrees));
+    }
     public void InteractLogic()
     {
         Node3D collider = (Node3D)InteractRaycast.GetCollider();
