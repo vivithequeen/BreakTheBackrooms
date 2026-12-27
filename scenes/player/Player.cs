@@ -88,7 +88,7 @@ public partial class Player : CharacterBody3D
         _gunHolder = _GunView.GetNode<Node3D>("mother");
         _gunBasePos = _gunHolder.Position;
         _gunBaseRot = _gunHolder.Rotation;
-
+        _GunView.SwapWeaponsVisible();
 
     }
     public override void _PhysicsProcess(double delta)
