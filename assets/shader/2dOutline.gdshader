@@ -3,7 +3,6 @@ shader_type canvas_item;
 group_uniforms Recolor;
 uniform sampler2D palette_tex : source_color, filter_nearest, repeat_disable;
 uniform sampler2D dither_tex : filter_nearest;
-uniform int color_count : hint_range(2, 64) = 4;
 
 group_uniforms Tweaks;
 uniform bool match_by_brightness = false;
@@ -32,8 +31,13 @@ vec2 snap_uv(vec2 uv, vec2 ps) {
 	return (floor(uv / ps / float(pixel_size)) + 0.5) * float(pixel_size) * ps;
 }
 
+// Palette size is read from the palette image's width (one pixel per color)
+int color_count() {
+	return textureSize(palette_tex, 0).x;
+}
+
 vec3 palette_color(int i) {
-	return texture(palette_tex, vec2((float(i) + 0.5) / float(color_count), 0.5)).rgb;
+	return texelFetch(palette_tex, ivec2(i, 0), 0).rgb;
 }
 
 vec3 recolor(vec3 original, ivec2 pixel) {
@@ -43,15 +47,15 @@ vec3 recolor(vec3 original, ivec2 pixel) {
 	float amount = 0.0;
 
 	if (match_by_brightness) {
-		float pos = dot(col, vec3(0.299, 0.587, 0.114)) * float(color_count - 1);
+		float pos = dot(col, vec3(0.299, 0.587, 0.114)) * float(color_count() - 1);
 		int i = int(floor(pos));
 		first = palette_color(i);
-		second = palette_color(min(i + 1, color_count - 1));
+		second = palette_color(min(i + 1, color_count() - 1));
 		amount = fract(pos);
 	} else {
 		float d1 = 100.0;
 		float d2 = 100.0;
-		for (int i = 0; i < color_count; i++) {
+		for (int i = 0; i < color_count(); i++) {
 			vec3 c = palette_color(i);
 			float d = distance(col, c);
 			if (d < d1) {

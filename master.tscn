@@ -1,20 +1,41 @@
 [gd_scene format=3 uid="uid://dcapr3qvs15ne"]
 
+[ext_resource type="Shader" uid="uid://b50labx88uqww" path="res://assets/textures/devart/color_testing.gdshader" id="1_h2bm4"]
 [ext_resource type="PackedScene" uid="uid://bjrsjptes5deh" path="res://scenes/Main.tscn" id="2_h2bm4"]
+[ext_resource type="Texture2D" uid="uid://da6ts6cgn0f18" path="res://assets/shader/bayer8tile4.png" id="2_viqro"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h2bm4"]
+shader = ExtResource("1_h2bm4")
+shader_parameter/use_palette = false
+shader_parameter/color_levels = 32
+shader_parameter/dither_tex = ExtResource("2_viqro")
+shader_parameter/match_by_brightness = false
+shader_parameter/brightness = -0.09999998100000002
+shader_parameter/contrast = 2.000000095
+shader_parameter/dither_strength = 1.0
+shader_parameter/dither_scale = 1
+shader_parameter/pixel_size = 1
+shader_parameter/effect_mix = 1.0
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/width = 1.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
 
 [node name="Master" type="Control" unique_id=1276598761]
 layout_mode = 3
 anchors_preset = 0
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=39228325]
+material = SubResource("ShaderMaterial_h2bm4")
 layout_mode = 0
 offset_right = 960.0
 offset_bottom = 540.0
-scale = Vector2(2, 2)
+scale = Vector2(4, 4)
 
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=978062437]
 handle_input_locally = false
-size = Vector2i(960, 540)
+size = Vector2i(480, 270)
 render_target_update_mode = 4
 
 [node name="Main" parent="SubViewportContainer/SubViewport" unique_id=56905270 instance=ExtResource("2_h2bm4")]

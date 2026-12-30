@@ -12,6 +12,7 @@ public partial class Gun : Node3D
     [Export] public bool automatic;
     [Export] public AnimationPlayer shootAnim;
 
+    [Export] public Texture2D crossHairTexture;
 
     virtual public void FireWeapon(Vector3 firePos, Vector3 bulletHit, Vector3 bulletHitNormal)
     {

@@ -24,6 +24,6 @@ public partial class GunView : Node3D
     }
     public void SwapWeapons(){
         anim.Play("swapweapons");
-        GD.Print("who");
+        Global.Instance.gameUi.CrossHair.Texture  = _equipedGuns[equipedGunIndex].crossHairTexture;
     }
 }

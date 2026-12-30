@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://tke0xesikexx" path="res://assets/models/guns/smg_texture.png" id="1_d5xte"]
 [ext_resource type="Script" uid="uid://jwt4nkla7ep7" path="res://scenes/player/weapons/Smg.cs" id="1_hpskj"]
+[ext_resource type="Texture2D" uid="uid://b851ybfudd2dm" path="res://assets/textures/player/crosshairdot.png" id="2_wwc8i"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g33ob"]
 albedo_texture = ExtResource("1_d5xte")
@@ -212,6 +213,7 @@ debounceTime = 0.1
 spread = 4.0
 automatic = true
 shootAnim = NodePath("AnimationPlayer")
+crossHairTexture = ExtResource("2_wwc8i")
 
 [node name="Node3D" type="Node3D" parent="." unique_id=1145803487]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0.248, 0.224, 0)

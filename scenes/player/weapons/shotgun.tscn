@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bhsmxwwqmr16u" path="res://scenes/player/weapons/Shotgun.cs" id="1_ae2gx"]
 [ext_resource type="Texture2D" uid="uid://bp2oj4lu7lvkw" path="res://assets/models/guns/sawedoff_texture.png" id="1_opa0f"]
+[ext_resource type="Texture2D" uid="uid://dm5sq23db71xp" path="res://assets/textures/player/crosshaircircle.png" id="2_0ivaw"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ulp31"]
 albedo_texture = ExtResource("1_opa0f")
@@ -203,6 +204,7 @@ BulletAmount = 12.0
 debounceTime = 0.53
 spread = 6.8
 shootAnim = NodePath("AnimationPlayer")
+crossHairTexture = ExtResource("2_0ivaw")
 
 [node name="Node3D" type="Node3D" parent="." unique_id=1169297639]
 transform = Transform3D(0.19999996, 0, 0, 0, 0.19999996, 0, 0, 0, 0.19999999, 0.248, 0.224, 0)
