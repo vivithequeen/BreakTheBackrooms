@@ -93,8 +93,7 @@ public partial class Player : CharacterBody3D
     }
     public override void _PhysicsProcess(double delta)
     {
-        _GunView.GlobalPosition = _camera.GlobalPosition;
-        _GunView.GlobalRotation = _camera.GlobalRotation;
+
 
         if (gunTimer > 0)
         {
@@ -186,6 +185,11 @@ public partial class Player : CharacterBody3D
     }
     private void UpdateGunView(double delta)
     {
+        // Follow the player, so the gun gets the lighting where you're standing
+        _GunView.GlobalPosition = _camera.GlobalPosition;
+        _GunView.GlobalRotation = _camera.GlobalRotation;
+
+        // Sway only the guns, relative to GunView
         float side = Mathf.Clamp(Velocity.Dot(Transform.Basis.X) / Speed, -1f, 1f);
         _sway = Mathf.Lerp(_sway, side, 1f - Mathf.Exp(-SwaySmoothing * (float)delta));
 
