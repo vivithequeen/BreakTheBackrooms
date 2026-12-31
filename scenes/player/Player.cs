@@ -63,6 +63,8 @@ public partial class Player : CharacterBody3D
     [Export] Node3D tip;
     private bool paused = false;
     // ok like wishspeed and stuff thats how it works yay!
+    //
+    //
     enum PlayerStates
     {
         Idle, // not moving ;)

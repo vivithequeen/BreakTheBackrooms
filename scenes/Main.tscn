@@ -30,11 +30,14 @@ albedo_color = Color(0.46618086, 0.4661808, 0.4661808, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q8u5g"]
 albedo_color = Color(1, 0, 0, 1)
 
-[node name="Main" type="Node3D" unique_id=56905270 node_paths=PackedStringArray("map", "door", "navReg")]
+[sub_resource type="Environment" id="Environment_8tcef"]
+
+[node name="Main" type="Node3D" unique_id=56905270 node_paths=PackedStringArray("map", "door", "navReg", "CheatMinimap")]
 script = ExtResource("1_vcsgt")
 map = NodePath("NavigationRegion3D/CSGCombiner3D/Map")
 door = NodePath("backrooms_door")
 navReg = NodePath("NavigationRegion3D")
+CheatMinimap = NodePath("SubViewport")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1461185278]
 environment = ExtResource("2_q8u5g")
@@ -49,6 +52,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.25, 2)
 navigation_mesh = SubResource("NavigationMesh_f44i8")
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="NavigationRegion3D" unique_id=711445378]
+layers = 33
 use_collision = true
 collision_layer = 133
 collision_mask = 133
@@ -112,5 +116,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 0)
 
 [node name="random_decor1" parent="." unique_id=1752995557 instance=ExtResource("11_wp0k4")]
 transform = Transform3D(0.5, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, 0.5, 5.75, -0.375, 1.25)
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=423552940]
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="SubViewport" unique_id=117778828]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 28.625, 0)
+cull_mask = 32
+environment = SubResource("Environment_8tcef")
+projection = 1
+size = 170.0
 
 [editable path="end"]

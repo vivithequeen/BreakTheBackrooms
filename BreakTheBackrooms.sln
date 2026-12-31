@@ -1,6 +1,6 @@
 ﻿Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 2012
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BreakTheBackRooms", "BreakTheBackRooms.csproj", "{5D4B1813-798C-4F55-B1F3-4D8B4A136221}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BreakTheBackrooms", "BreakTheBackrooms.csproj", "{5D4B1813-798C-4F55-B1F3-4D8B4A136221}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

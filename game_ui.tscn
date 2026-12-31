@@ -3,41 +3,52 @@
 [ext_resource type="Script" uid="uid://b360e834d0wph" path="res://GameUi.cs" id="1_ue6oa"]
 [ext_resource type="Theme" uid="uid://byi6eqbux3uw6" path="res://assets/themes/main_theme.tres" id="2_mj8uy"]
 
-[node name="GameUI" type="CanvasLayer" unique_id=447649981]
+[node name="GameUI" type="Control" unique_id=1912798173]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
 script = ExtResource("1_ue6oa")
 
 [node name="timer" type="Label" parent="." unique_id=330833678]
-offset_left = 16.0
-offset_top = 24.0
-offset_right = 125.0
-offset_bottom = 81.0
+layout_mode = 0
+offset_left = -408.0
+offset_top = -112.0
+offset_right = -258.0
+offset_bottom = -51.0
 theme = ExtResource("2_mj8uy")
 theme_override_font_sizes/font_size = 60
 text = "90:00"
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=2044216896]
-offset_right = 960.0
-offset_bottom = 480.0
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 960.0
+mouse_filter = 2
 
 [node name="Label" type="Label" parent="CenterContainer" unique_id=1187800599]
 layout_mode = 2
 theme = ExtResource("2_mj8uy")
 
 [node name="interact" type="CenterContainer" parent="." unique_id=1158979374]
-offset_top = 136.0
-offset_right = 960.0
-offset_bottom = 440.0
+layout_mode = 0
+offset_top = 272.0
+offset_right = 1920.0
+offset_bottom = 880.0
+mouse_filter = 2
 
 [node name="Label" type="Label" parent="interact" unique_id=1396417678]
 layout_mode = 2
 theme = ExtResource("2_mj8uy")
-text = "meomwoemwomeow"
+theme_override_font_sizes/font_size = 36
 
 [node name="CenterContainer2" type="CenterContainer" parent="." unique_id=1374698009]
+layout_mode = 0
 offset_right = 480.0
 offset_bottom = 270.0
-scale = Vector2(2, 2)
+scale = Vector2(4, 4)
+mouse_filter = 2
 
 [node name="TextureRect" type="TextureRect" parent="CenterContainer2" unique_id=678170706]
 texture_filter = 3
 layout_mode = 2
+mouse_filter = 2

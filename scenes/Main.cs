@@ -11,6 +11,8 @@ public partial class Main : Node3D
     [Export] BackroomsDoor door;
     [Export] NavigationRegion3D navReg;
 
+    [Export] public SubViewport CheatMinimap;
+
     [Signal]
     public delegate void StabilityTimerDepleatedEventHandler();
 
@@ -19,6 +21,7 @@ public partial class Main : Node3D
     {
         GD.Randomize();
         Global.Instance.mainScene = this;
+        Global.Instance.mainSceneReady = true;
         //CreateLevel();
 
     }

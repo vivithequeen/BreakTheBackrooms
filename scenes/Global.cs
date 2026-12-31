@@ -9,6 +9,9 @@ public partial class Global : Node
     public GameUi gameUi;
     public NavigationCheck navCheck;
 
+
+    public bool mainSceneReady;
+
     public RandomNumberGenerator rng;
 
     public int Money;

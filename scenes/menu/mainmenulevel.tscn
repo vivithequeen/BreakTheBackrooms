@@ -83,7 +83,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1628579917]
 libraries/ = SubResource("AnimationLibrary_o7qsi")
-speed_scale = 0.5
+speed_scale = 0.25
 
 [node name="CSGCombiner3D2" type="CSGCombiner3D" parent="." unique_id=1459219068]
 

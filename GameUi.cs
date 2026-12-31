@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class GameUi : CanvasLayer
+public partial class GameUi : Control
 {
     Label timer;
     public Label bigText;
@@ -25,5 +25,6 @@ public partial class GameUi : CanvasLayer
 
     public void SetInteractLabel(String t){
         interact.Text = t;
+
     }
 }

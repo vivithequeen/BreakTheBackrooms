@@ -9,7 +9,7 @@ albedo_color = Color(0, 0, 0, 1)
 albedo_color = Color(0, 0.7647059, 0, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7xg5k"]
-size = Vector3(1, 1, 0.5)
+size = Vector3(1.25, 1.25, 0.625)
 
 [node name="Button" type="Node3D" unique_id=411269531]
 script = ExtResource("1_2t85q")
@@ -28,5 +28,5 @@ material = SubResource("StandardMaterial3D_m8tft")
 [node name="Area3D" type="Area3D" parent="." unique_id=60167683]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=143257786]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.3125)
 shape = SubResource("BoxShape3D_7xg5k")

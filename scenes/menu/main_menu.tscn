@@ -14,14 +14,14 @@ shader_parameter/color_levels = 32
 shader_parameter/dither_tex = ExtResource("3_isoef")
 shader_parameter/match_by_brightness = false
 shader_parameter/brightness = 0.0
-shader_parameter/contrast = 2.000000095
+shader_parameter/contrast = 1.50000007125
 shader_parameter/dither_strength = 1.0
 shader_parameter/dither_scale = 1
 shader_parameter/pixel_size = 1
 shader_parameter/effect_mix = 1.0
 shader_parameter/outline_color = Color(1, 1, 1, 1)
-shader_parameter/width = 1.0
-shader_parameter/pattern = 0
+shader_parameter/width = 0.0
+shader_parameter/pattern = 1
 shader_parameter/inside = false
 shader_parameter/add_margins = true
 
@@ -37,8 +37,8 @@ script = ExtResource("1_247la")
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=406983536]
 material = SubResource("ShaderMaterial_h2bm4")
 layout_mode = 0
-offset_right = 960.0
-offset_bottom = 540.0
+offset_right = 480.0
+offset_bottom = 270.0
 scale = Vector2(4, 4)
 
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=2140148231]

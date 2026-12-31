@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://b716s8oh65lc0"]
 
 [ext_resource type="Script" uid="uid://nqoo87jivkd3" path="res://scenes/pickups/Money.cs" id="1_qnlhd"]
-[ext_resource type="Texture2D" uid="uid://buk3jlk43x5np" path="res://assets/textures/devart/money.png" id="2_keocy"]
+[ext_resource type="Texture2D" uid="uid://bk5q1j85wpyv8" path="res://assets/textures/coin.png" id="2_qnlhd"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7xg5k"]
-size = Vector3(1.5, 0.75, 1.5)
+size = Vector3(0.3, 0.3, 0.3)
 
 [sub_resource type="Animation" id="Animation_qnlhd"]
 length = 0.001
@@ -19,6 +19,29 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector3(1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite3D:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
 }
 
 [sub_resource type="Animation" id="Animation_keocy"]
@@ -50,10 +73,39 @@ tracks/1/keys = {
 }]
 }
 
+[sub_resource type="Animation" id="Animation_cmxnk"]
+resource_name = "idle"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 6.2831855, 0)]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite3D:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 1, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.5152656, 0.13898571, -0.023926146, 0, 0, 0, 0, 0, -0.5180677, -0.1577466, 0, 0),
+"times": PackedFloat32Array(0, 1, 2)
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_cmxnk"]
 _data = {
 &"RESET": SubResource("Animation_qnlhd"),
-&"end": SubResource("Animation_keocy")
+&"end": SubResource("Animation_keocy"),
+&"idle": SubResource("Animation_cmxnk")
 }
 
 [node name="Money" type="Node3D" unique_id=159099316]
@@ -61,9 +113,8 @@ script = ExtResource("1_qnlhd")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1253607268]
 pixel_size = 0.02
-billboard = 2
 texture_filter = 2
-texture = ExtResource("2_keocy")
+texture = ExtResource("2_qnlhd")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1286205008]
 
